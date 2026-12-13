@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BiteBliss — Not just food. An experience.</title>
+<meta name="claude:search" content="BiteBliss is a cinematic, scroll-driven food brand site. A 3D exploded gourmet burger floats in the hero, a pinned 3D pizza explodes into its ingredients, and editorial menu, offer, testimonial and footer sections follow. Ivory, burnt orange, olive and charcoal palette. Resembles an Awwwards-style product launch page.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Manrope:wght@400;600&family=Space+Grotesk:wght@500&family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#F7F2E9;--or:#D95B32;--ol:#343B27;--bk:#171714;--gd:#C7A66A;--pg:#F7F2E9;--tx:#171714;--st:#171714;color-scheme:light}html.dk{--pg:#171714;--tx:#F7F2E9;--st:#0c0c0a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--pg);transition:background .6s}
+body{color:var(--tx);font:400 17px/1.6 Manrope,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.c{position:relative;z-index:10}
+a{color:inherit;text-decoration:none}
+.d{font-family:Syne,sans-serif;font-weight:800;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.sf{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;letter-spacing:-.01em;text-transform:none}
+.lb{font:500 12px/1.4 'Space Grotesk',sans-serif;letter-spacing:.04em}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}.w>span{display:inline-block}
+.ln{display:block}
+/* nav */
+nav{position:fixed;top:max(14px,env(safe-area-inset-top,0px));left:50%;translate:-50% 0;width:min(1180px,calc(100% - 28px));z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-radius:60px;transition:.5s;color:var(--tx)}
+nav.s{background:rgba(23,23,20,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--iv)}
+.lg{font:700 italic 1.7rem 'Cormorant Garamond',serif}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}
+nav li a{position:relative;padding:4px 0;opacity:.7;transition:.3s}
+nav li a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--or);scale:0 1;transform-origin:left;transition:.4s}
+nav li a:hover,nav li a.on{opacity:1}nav li a:hover::after,nav li a.on::after{scale:1 1}
+.bag{position:relative;background:none;border:0;color:inherit;cursor:pointer;display:flex;gap:8px;align-items:center}
+.bag b{background:var(--or);color:#fff;border-radius:20px;min-width:20px;height:20px;font:600 11px/20px 'Space Grotesk';text-align:center;transition:.3s}
+.bag b.bp{scale:1.6}
+.mb{display:none;background:none;border:0;color:inherit;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer}
+.tg{width:48px;height:26px;border-radius:20px;border:1px solid currentColor;background:none;color:inherit;position:relative;cursor:pointer}.tg i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--or);transition:.4s cubic-bezier(.2,.7,.2,1)}html.dk .tg i{translate:22px 0;background:var(--gd)}
+.btn{display:inline-block;background:var(--or);color:#fff;padding:18px 30px;border-radius:60px;font:600 14px 'Space Grotesk',sans-serif;letter-spacing:.04em;transition:.4s;border:0;cursor:pointer}
+.btn:hover{translate:0 -4px;box-shadow:0 18px 30px -12px rgba(217,91,50,.6)}
+.ul{font:600 14px 'Space Grotesk',sans-serif;border-bottom:1px solid currentColor;padding-bottom:3px}
+/* hero */
+#hero{min-height:100vh;padding:15vh 5vw 9vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero h1{font-size:clamp(2.7rem,6.8vw,7.4rem)}
+#hero h1 .sf{font-size:1.32em;color:var(--or);line-height:.85;margin-top:.04em}
+#hero p{max-width:340px;margin:34px 0;font-size:18px}
+.row{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+#s1{position:absolute;right:-2vw;top:11vh;width:58vw;height:76vh}
+#s1::after{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:6%;background:radial-gradient(closest-side,rgba(23,23,20,.34),transparent);filter:blur(8px)}
+.hl{position:absolute;right:5vw;bottom:5vh;text-align:right}.hl2{position:absolute;left:5vw;bottom:4vh;opacity:.6}
+/* story */
+#story{background:var(--st);color:var(--iv);border-radius:50% 50% 0 0/9vw 9vw 0 0;margin-top:-8vw;padding:20vh 5vw 14vh;position:relative}
+#story h2{font-size:clamp(2.4rem,7.2vw,8rem);max-width:12ch}
+.sg{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:12vh;align-items:end}
+.ph{grid-column:1/8;aspect-ratio:4/5;clip-path:inset(100% 0 0 0);overflow:hidden;position:relative;border-radius:200px 200px 8px 8px}
+.ph i{position:absolute;inset:-12%;background:radial-gradient(circle at 62% 38%,rgba(255,196,120,.9),transparent 22%),radial-gradient(ellipse at 50% 74%,#8d3d17 0 26%,transparent 27%),radial-gradient(ellipse at 50% 70%,#d9a05a 0 34%,transparent 35%),radial-gradient(circle at 30% 20%,#5a3a1c,#171714 70%)}
+.ph span{position:absolute;left:24px;bottom:20px;color:var(--iv);opacity:.75}
+.st{grid-column:9/13;margin-bottom:6vh}.st p{font:500 italic 1.6rem/1.4 'Cormorant Garamond',serif}
+.mq{margin-top:14vh;white-space:nowrap;font:800 clamp(3rem,10vw,9rem)/1 Syne;letter-spacing:-.04em;-webkit-text-stroke:1px rgba(247,242,233,.4);color:transparent;text-transform:uppercase}
+.mq span{display:inline-block}
+/* menu */
+.sg{display:block;margin-top:6vh}.st{margin:0 0 0 auto;max-width:36ch}.st p{font-size:clamp(1.7rem,2.8vw,2.8rem)}
+#anat{background:var(--st);color:var(--iv);height:100vh;position:relative;overflow:hidden;border-radius:0 0 50% 50%/0 0 7vw 7vw}
+#s5{position:absolute;left:2vw;top:12vh;width:54vw;height:80vh}
+.ac{position:absolute;right:6vw;top:50%;translate:0 -50%;width:min(34vw,440px)}
+.ac h3{font-size:clamp(1.8rem,3vw,3.2rem);margin-bottom:4vh}
+.al{display:flex;gap:16px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(247,242,233,.16);opacity:.3;transition:.5s}
+.al b{font:700 1.7rem/1 'Cormorant Garamond',serif;min-width:9.5ch;transition:.5s}.al span{font-size:14px}
+.al.on{opacity:1;padding-left:16px;border-color:var(--or)}.al.on b{color:var(--gd)}
+@media(max-width:900px){#s5{left:0;top:5vh;width:100%;height:50vh}.ac{left:5vw;right:5vw;width:auto;top:auto;bottom:4vh;translate:0 0}.ac h3{display:none}.al span{display:none}.al.on span{display:block}.al b{min-width:0}.al{padding:7px 0}}
+#menu{padding:20vh 5vw 14vh;position:relative}
+#menu h2{font-size:clamp(2.4rem,8vw,9rem)}
+.mg{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;margin-top:10vh}
+.dish{position:relative;padding:40px 0 20px}
+.dish:nth-child(1){grid-column:1/7}.dish:nth-child(2){grid-column:8/13;margin-top:14vh}.dish:nth-child(3){grid-column:2/7;margin-top:-2vh}.dish:nth-child(4){grid-column:7/13;margin-top:10vh}
+.dish::before{content:"";position:absolute;inset:0 -4% 0 -4%;border-radius:46% 54% 40% 60%/50% 40% 60% 50%;background:var(--bg);opacity:0;transition:.7s}
+.dish:hover::before{opacity:.5}html.dk .dish:hover::before{opacity:.2}
+.dish>*{position:relative}
+.no{font:800 clamp(5rem,13vw,13rem)/.8 Syne;color:transparent;-webkit-text-stroke:1px var(--tx);opacity:.35;position:absolute!important;top:0;left:0}
+.disc{width:var(--s);aspect-ratio:1;border-radius:50%;margin:30px 0 0 var(--m,0);transition:.9s cubic-bezier(.2,.7,.2,1);box-shadow:0 50px 50px -30px rgba(23,23,20,.55),inset 0 -14px 30px rgba(0,0,0,.3),inset 0 10px 20px rgba(255,255,255,.25);position:relative}
+.dish:hover .disc{scale:1.07;rotate:-5deg}
+.inf{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:22px;transition:.6s}
+.inf h3{font:700 2rem/1 'Cormorant Garamond',serif}.inf p{opacity:.7;max-width:30ch;font-size:15px}
+.inf .pr{font:italic 700 2rem 'Cormorant Garamond',serif;color:var(--or)}
+.add{background:none;color:var(--tx);border:1px solid var(--tx);border-radius:30px;padding:8px 16px;font:500 12px 'Space Grotesk';cursor:pointer;transition:.3s;margin-top:8px}.add:hover{background:var(--tx);color:var(--pg)}
+@media(hover:hover){.inf .x{opacity:0;translate:0 14px;transition:.6s}.dish:hover .x{opacity:1;translate:0}}
+.b1{--s:min(44vw,520px);--bg:#e9b274;background:radial-gradient(circle at 36% 28%,#f6c27e,#c27a2e 38%,#7a3f14 76%,#3d1d09)}
+.b1::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(ellipse,#f6e2b5 0 2px,transparent 3px) 0 0/27px 21px;-webkit-mask:radial-gradient(circle at 40% 30%,#000,transparent 70%);mask:radial-gradient(circle at 40% 30%,#000,transparent 70%)}
+.p1{--s:min(34vw,420px);--m:-6%;--bg:#e6a08a;background:radial-gradient(circle at 30% 34%,#8d1d16 0 5%,transparent 5.5%),radial-gradient(circle at 66% 38%,#8d1d16 0 5%,transparent 5.5%),radial-gradient(circle at 50% 68%,#8d1d16 0 5%,transparent 5.5%),radial-gradient(circle at 38% 58%,#3f7a2c 0 3%,transparent 3.5%),radial-gradient(circle at 62% 62%,#3f7a2c 0 3%,transparent 3.5%),radial-gradient(circle,#efc864 0 56%,#b83420 57% 68%,#d8a557 69% 84%,#a8702d 85%)}
+.f1{--s:min(30vw,360px);--bg:#e4cc8a;border-radius:26%!important;rotate:18deg;background:repeating-linear-gradient(100deg,#f0c04a 0 16px,#b8801d 16px 20px,#ecc15a 20px 34px,#d9a62e 34px 38px)}
+.a1{--s:min(40vw,470px);--m:8%;--bg:#cfd3a8;background:radial-gradient(circle,#fff6dc 0 9%,transparent 10%),repeating-radial-gradient(circle,#f3dfae 0 7px,#dfbd78 7px 13px);outline:14px solid #f4efe4;outline-offset:-14px}
+/* pizza */
+#pizza{background:var(--ol);color:var(--iv);height:100vh;position:relative;overflow:hidden}
+#pizza h2{position:absolute;top:13vh;left:0;right:0;text-align:center;font-size:clamp(1.7rem,4.6vw,5rem);z-index:10}
+#s2{position:absolute;left:50%;top:50%;translate:-50% -46%;width:min(80vw,78vh);height:min(80vw,78vh)}
+.pl{position:absolute;z-index:10;max-width:200px;opacity:0}.pl b{display:block;font:700 italic 1.9rem 'Cormorant Garamond',serif;color:var(--gd)}
+/* ingredients */
+#ing{padding:20vh 5vw 10vh}
+#ing h2{font-size:clamp(2.2rem,6.6vw,7.4rem);max-width:10ch}
+.ig{position:relative;height:90vh;margin-top:4vh}
+.ing{position:absolute}.ing .ob{display:flex;flex-direction:column;align-items:center;gap:14px}.ing .lb{opacity:.7}
+.ob>i{display:block;position:relative;filter:drop-shadow(0 30px 24px rgba(23,23,20,.3))}
+.i1{left:4%;top:6%}.i1 i{width:130px;height:190px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#93bb55,#2f5a22);rotate:-20deg}
+.i2{left:30%;top:42%}.i2 i{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff8567,#c42a1c 58%,#6e140c)}
+.i3{left:58%;top:4%}.i3 i{width:200px;height:170px;clip-path:polygon(0 100%,100% 74%,46% 0);background:linear-gradient(120deg,#ffd877,#e9a928)}
+.i4{left:78%;top:44%}.i4 i{width:110px;height:170px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;background:radial-gradient(circle at 34% 30%,#fff2a0,#c99a14 55%,#6b4d06)}
+.i5{left:10%;top:62%}.i5 i{width:170px;height:130px;border-radius:50% 50% 24% 24%/78% 78% 22% 22%;background:radial-gradient(circle at 36% 30%,#d9bf9c,#8b6540 70%)}
+.i6{left:52%;top:68%}.i6 i{width:150px;height:90px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#6f9a3a,#27471c);box-shadow:60px -30px 0 -10px #3d6a28,-50px -24px 0 -14px #55803a}
+/* offer */
+#offer{background:var(--or);color:var(--iv);padding:18vh 5vw;min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#offer h2{font-size:clamp(2.6rem,8vw,8.8rem)}#offer h2 .sf{font-size:1.2em}
+#s3{position:absolute;right:0;top:12vh;width:48vw;height:76vh}
+#offer p{font:700 italic clamp(1.6rem,3vw,2.8rem) 'Cormorant Garamond',serif;margin:36px 0}
+#offer .btn{background:var(--bk)}
+/* quotes */
+#love{padding:20vh 5vw 14vh}#love h2{font-size:clamp(2.2rem,6.6vw,7.4rem);max-width:11ch}
+.qs{display:grid;grid-template-columns:repeat(12,1fr);gap:50px 20px;margin-top:10vh}
+.q{position:relative}.q:nth-child(1){grid-column:1/7}.q:nth-child(2){grid-column:8/13;margin-top:10vh}.q:nth-child(3){grid-column:3/10}
+.q::before{content:"“";position:absolute;top:-.28em;left:-.06em;font:700 11rem/1 'Cormorant Garamond',serif;color:var(--gd);opacity:.6}
+.q p{position:relative;font:500 clamp(1.5rem,2.6vw,2.4rem)/1.25 'Cormorant Garamond',serif;padding-top:70px}
+.q footer{display:flex;gap:14px;align-items:center;margin-top:24px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 14px 'Space Grotesk';background:var(--c)}
+.q span{color:var(--or);letter-spacing:3px}
+/* final */
+#final{background:var(--bk);color:var(--iv);min-height:120vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:18vh 5vw}
+#final h2{font-size:clamp(2.6rem,9vw,10rem)}
+#s4{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(80vw,80vh);height:min(80vw,80vh)}
+.glow{position:absolute;left:50%;top:50%;width:90vmin;height:90vmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(217,91,50,.5),transparent 65%);scale:0}
+#final .btn{margin-top:40px}
+/* footer */
+footer.ft{background:var(--bk);color:var(--iv);padding:6vh 5vw 4vh;border-top:1px solid rgba(247,242,233,.14);position:relative;z-index:10}
+.fb{font:800 clamp(4rem,22vw,26rem)/.8 Syne;letter-spacing:-.06em;margin:4vh 0 6vh -.04em}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;font-size:15px}.fg h4{font:500 12px 'Space Grotesk';opacity:.5;margin-bottom:14px}.fg a{display:block;opacity:.85;margin:4px 0}.fg a:hover{color:var(--gd)}
+.nl{display:flex;border-bottom:1px solid var(--iv);margin-top:8px}.nl input{flex:1;background:none;border:0;color:inherit;padding:10px 0;font:inherit;outline:0}.nl button{background:none;border:0;color:var(--gd);font:600 13px 'Space Grotesk';cursor:pointer}
+.cp{margin-top:8vh;display:flex;justify-content:space-between;opacity:.5;font-size:13px;padding-bottom:env(safe-area-inset-bottom,0px)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gd);outline-offset:4px}
+@media(max-width:900px){
+nav ul{position:fixed;inset:0;background:var(--bk);color:var(--iv);flex-direction:column;justify-content:center;align-items:center;font:800 2.4rem Syne;gap:22px;opacity:0;pointer-events:none;transition:.4s;z-index:-1}nav.o ul{opacity:1;pointer-events:auto}nav.o{color:var(--iv)}.mb{display:block}
+#hero{justify-content:flex-start;padding-top:14vh}#s1{position:relative;right:auto;top:auto;width:100%;height:56vh;margin-top:2vh;order:3}.hl,.hl2{display:none}
+#story{border-radius:50% 50% 0 0/6vw 6vw 0 0}.ph{grid-column:1/13}.st{grid-column:1/13;margin-top:4vh}
+.dish:nth-child(n){grid-column:1/13;margin-top:4vh}.b1,.p1,.f1,.a1{--s:min(78vw,420px)}
+.ig{height:150vh}.ing .ob>i{scale:.7}.i1{left:2%}.i2{left:40%;top:30%}.i3{left:6%;top:20%}.i4{left:62%;top:55%}.i5{left:6%;top:50%}.i6{left:42%;top:78%}
+#s3{position:relative;width:100%;height:50vh;top:auto;right:auto;margin-top:4vh}#offer{justify-content:flex-start;padding-top:14vh}
+.q:nth-child(n){grid-column:1/13;margin-top:0}.fg{grid-template-columns:1fr 1fr}.pl{display:none}}
+</style></head><body>
+<canvas id="gl"></canvas>
+<nav id="nav"><a class="lg" href="#hero">BiteBliss</a>
+<ul><li><a href="#hero" class="on">Home</a></li><li><a href="#story">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#pizza">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="row" style="gap:14px"><button class="tg" id="tg" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button><button class="bag" aria-label="Shopping bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><b id="cnt">0</b></button><button class="mb" id="mb">Menu</button></div></nav>
+
+<section id="hero"><div class="c">
+<h1 class="d"><span class="ln sp">Not just food.</span><span class="ln sf sp">An experience.</span></h1>
+<p>Where extraordinary ingredients meet unforgettable flavors.</p>
+<div class="row"><a class="btn" href="#pizza">EXPLORE THE EXPERIENCE →</a><a class="ul" href="#menu">DISCOVER OUR MENU</a></div></div>
+<div id="s1" data-ex="1"></div>
+<div class="lb hl c">Autumn collection<br>Seven layers, one bite</div><div class="lb hl2 c">Scroll to take it apart ↓</div></section>
+
+<section id="story"><div class="c">
+<h2 class="d sp">We believe great food is an art.</h2>
+<div class="sg">
+<div class="st"><p>Every ingredient has a story. Every flavor has a purpose. We bring them together to create something extraordinary.</p></div></div>
+<div class="mq"><span>Every ingredient has a story — every flavor has a purpose — </span></div></div></section>
+
+<section id="anat"><div id="s5" data-ex="1.4"></div><div class="ac c"><h3 class="d">Seven layers. One bite.</h3>
+<div class="al"><b>Brioche crown</b><span>Baked at dawn, glazed to a mirror shine.</span></div>
+<div class="al"><b>Crisp lettuce</b><span>Cold-cut for crunch.</span></div>
+<div class="al"><b>Ripe tomato</b><span>Sliced thick, never chilled.</span></div>
+<div class="al"><b>Signature sauce</b><span>Smoked, sweet, a little sharp.</span></div>
+<div class="al"><b>Melted cheddar</b><span>Aged twelve months, melted slowly.</span></div>
+<div class="al"><b>Grilled patty</b><span>Hand-ground, seared hot and fast.</span></div>
+<div class="al"><b>Toasted base</b><span>Butter-toasted to hold it all together.</span></div></div></section>
+
+<section id="menu"><div class="c"><h2 class="d sp">Crafted to crave.</h2><div class="mg" id="mg"></div></div></section>
+
+<section id="pizza"><h2 class="d c" style="font-size:inherit"><span class="sp ln">Made with passion.</span><span class="sp ln sf" style="color:var(--gd)">Served with perfection.</span></h2>
+<div id="s2"></div>
+<div class="pl" style="left:6vw;top:42%"><b>Wood-fired crust</b>Forty-eight hours of slow fermentation.</div>
+<div class="pl" style="right:6vw;top:34%;text-align:right"><b>Truffle &amp; fior di latte</b>Shaved at the last second.</div>
+<div class="pl" style="left:9vw;bottom:12%"><b>Basil, torn by hand</b>Never cut, never bruised.</div>
+<div class="pl" style="right:9vw;bottom:14%;text-align:right"><b>San Marzano</b>Crushed raw, cooked once.</div></section>
+
+<section id="ing"><div class="c"><h2 class="d sp">Real ingredients. Unreal flavors.</h2>
+<div class="ig" id="ig">
+<div class="ing i1" data-d="1.2"><div class="ob"><i></i><span class="lb">Basil</span></div></div>
+<div class="ing i2" data-d=".6"><div class="ob"><i></i><span class="lb">Tomatoes</span></div></div>
+<div class="ing i3" data-d="1.5"><div class="ob"><i></i><span class="lb">Aged cheese</span></div></div>
+<div class="ing i4" data-d=".8"><div class="ob"><i></i><span class="lb">Olive oil</span></div></div>
+<div class="ing i5" data-d="1.1"><div class="ob"><i></i><span class="lb">Mushrooms</span></div></div>
+<div class="ing i6" data-d=".5"><div class="ob"><i></i><span class="lb">Herbs</span></div></div></div></div></section>
+
+<section id="offer"><div id="s3" data-ex=".8"></div><div class="c">
+<h2 class="d"><span class="ln sp">Good taste.</span><span class="ln sf sp">Better deals.</span></h2>
+<p>Get 25% off your first order.</p><a class="btn" href="#final" id="claim">CLAIM YOUR OFFER →</a></div></section>
+
+<section id="love"><div class="c"><h2 class="d sp">The love is always served hot.</h2>
+<div class="qs">
+<div class="q" style="--c:#D95B32"><p>I came for a burger and left having understood why people photograph their dinner. Every layer held its shape.</p><footer><i class="av">MK</i><div><b>Meera Kapoor</b><br><span>★★★★★</span></div></footer></div>
+<div class="q" style="--c:#343B27"><p>The truffle pizza arrived like it had been styled for a film. It tasted better than it looked, which never happens.</p><footer><i class="av">DO</i><div><b>Daniel Ortiz</b><br><span>★★★★★</span></div></footer></div>
+<div class="q" style="--c:#C7A66A"><p>Quietly the best fries I have eaten. Crisp for the whole walk home, and still hot at the door.</p><footer><i class="av">SL</i><div><b>Sofia Lindqvist</b><br><span>★★★★★</span></div></footer></div></div></div></section>
+
+<section id="final"><div class="glow"></div><div id="s4" data-ex="1"></div><div class="c">
+<h2 class="d"><span class="ln sp">Let your cravings</span><span class="ln sf sp">take over.</span></h2>
+<a class="btn" href="#menu">ORDER SOMETHING AMAZING →</a></div></section>
+
+<footer class="ft" id="contact"><div class="lb">Hungry for the next chapter?</div><div class="fb">BiteBliss</div>
+<div class="fg"><div><h4>Explore</h4><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#pizza">Experience</a></div>
+<div><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Pinterest</a></div>
+<div><h4>Contact</h4><a href="mailto:hello@bitebliss.example">hello@bitebliss.example</a><a href="tel:+10000000000">+1 000 000 0000</a><span>12 Orchard Lane, Studio 4</span></div>
+<div><h4>Newsletter</h4><div class="nl"><input id="em" type="email" placeholder="Your email" aria-label="Email"><button id="sub">Subscribe</button></div><div class="lb" id="nm" style="margin-top:8px;color:var(--gd)"></div></div></div>
+<div class="cp"><span>© 2026 BiteBliss. All rights reserved.</span><span>Made slowly, served hot.</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=innerWidth<760;
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(window.Lenis&&!RM){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+const go=h=>{const e=$(h);lenis?lenis.scrollTo(e,{duration:1.6}):e.scrollIntoView({behavior:'smooth'})};
+$$('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#nav').classList.remove('o');go(a.getAttribute('href'))});
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60),{passive:true});
+$('#mb').onclick=()=>nav.classList.toggle('o');
+$('#tg').onclick=e=>{e.currentTarget.setAttribute('aria-checked',document.documentElement.classList.toggle('dk'))};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav li a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{threshold:.35}).observe&&['hero','story','menu','pizza','contact'].forEach(id=>{new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav li a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+id))}),{threshold:.4}).observe($('#'+id))});
+/* menu */
+const D=[['01','The Signature Burger','Brioche, aged cheddar, house sauce.','$18','b1'],['02','Napoli Truffle Pizza','Fior di latte, basil, black truffle.','$24','p1'],['03','Golden Parmesan Fries','Twice-fried, finished with parmesan snow.','$9','f1'],['04','Creamy Alfredo Pasta','Fresh tagliatelle, butter, cracked pepper.','$20','a1']];
+$('#mg').innerHTML=D.map(d=>`<article class="dish ${d[4]}x" style="--bg:var(--bgc)"><div class="no">${d[0]}</div><div class="disc ${d[4]}"></div><div class="inf"><div><h3>${d[1]}</h3><p class="x">${d[2]}</p><button class="add x">Add to bag</button></div><div class="pr">${d[3]}</div></div></article>`).join('');
+$$('.dish').forEach((e,i)=>e.style.setProperty('--bg',['#e9b274','#e6a08a','#e4cc8a','#cfd3a8'][i]));
+let n=0;$$('.add').forEach(b=>b.onclick=()=>{$('#cnt').textContent=++n;const c=$('#cnt');c.classList.add('bp');setTimeout(()=>c.classList.remove('bp'),250)});
+$('#sub').onclick=()=>{$('#nm').textContent=/.+@.+\..+/.test($('#em').value)?'You’re on the list.':'Enter a valid email address.'};
+/* split text */
+$$('.sp').forEach(el=>{el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ')});
+/* 3D */
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.2;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,50);C.position.z=12;
+const rs=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};rs();addEventListener('resize',rs);
+{const pm=new THREE.PMREMGenerator(R),E=new THREE.Scene();E.background=new THREE.Color(0x15110d);
+[[0,9,2,14,8,0xfff0dc,5],[-9,2,3,4,9,0xff8a4a,4],[9,3,5,3,10,0xffffff,5]].forEach(([x,y,z,w,h,c,k])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)});
+S.environment=pm.fromScene(E,.04).texture}
+const kl=new THREE.DirectionalLight(0xffe2c0,2.8);kl.position.set(3,6,5);S.add(kl);
+const rl=new THREE.PointLight(0xff7a3a,40,20);rl.position.set(-5,1,-2);S.add(rl);S.add(new THREE.AmbientLight(0xffffff,.1));
+const M=(c,r,cc)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:cc||0,clearcoatRoughness:.25});
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function wob(geo,f){const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)+f(Math.atan2(z,x),Math.hypot(x,z)))}geo.computeVertexNormals();return geo}
+/* burger */
+const B=new THREE.Group(),BL=[],BX=[];
+const bunM=M(0xdc8424,.3,1);
+const lay=(m,y)=>{m.userData={y,ph:rnd(0,6)};B.add(m);BL.push(m);return m};
+const bunTop=lay(new THREE.Mesh(new THREE.SphereGeometry(1.25,56,28,0,6.283,0,1.5708),bunM),1.45);bunTop.scale.y=.78;
+const sm=M(0xf2dfb0,.5);for(let i=0;i<(MOB?24:42);i++){const th=rnd(0,6.28),ph=rnd(.08,1.15),s=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),sm);s.position.set(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)).multiplyScalar(1.26);s.scale.set(.075,.04,.04);s.lookAt(s.position.clone().multiplyScalar(2));s.rotateZ(rnd(0,3));bunTop.add(s)}
+lay(new THREE.Mesh(wob(new THREE.CylinderGeometry(1.4,1.4,.05,80,1),(a,r)=>Math.sin(a*11+r*2)*.09*(r/1.4)),M(0x3fb52a,.45,.7)),.68);
+[-.28,.3].forEach((o,i)=>{const t=lay(new THREE.Mesh(new THREE.CylinderGeometry(1,1,.12,48),M(0xe0221a,.28,1)),.14);t.userData.ox=o;t.position.x=o;t.rotation.y=i});
+lay(new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.05,48),M(0xf8e3a6,.2,1)),-.3);
+const ch=lay(new THREE.Mesh(new THREE.BoxGeometry(2.3,.05,2.3),M(0xffc400,.28,.9)),-.62);ch.rotation.y=.78;
+lay(new THREE.Mesh(wob(new THREE.CylinderGeometry(1.2,1.15,.36,56,2),(a,r)=>Math.sin(a*7)*.03+Math.cos(a*13)*.025),M(0x20100a,.55,.25)),-1.2);
+lay(new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.05,.4,56),bunM),-1.95);
+const dm=M(0xff4a1c,.2,1);
+for(let i=0;i<(MOB?10:18);i++){const mm=i%3?new THREE.Mesh(new THREE.SphereGeometry(rnd(.05,.1),16,12),i%3==1?dm:sm):new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.04,20),M(0xc93a2c,.3,1));if(i%3==0)mm.scale.set(1,1,1);else if(mm.material==sm)mm.scale.set(1.6,.8,.8);const a=rnd(0,6.28),r=rnd(1.9,3.3);mm.userData={p:new THREE.Vector3(Math.cos(a)*r,rnd(-2,2.4),rnd(-1.5,2)),ph:rnd(0,6),d:rnd(.3,1.4)};B.add(mm);BX.push(mm)}
+S.add(B);
+/* pizza */
+const Z=new THREE.Group(),Zi=new THREE.Group(),ZT=[];Z.add(Zi);
+Zi.add(new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,.14,72),M(0xd9a95c,.7)));
+const rim=new THREE.Mesh(new THREE.TorusGeometry(1.85,.15,16,72),M(0xd29c4e,.6));rim.rotation.x=1.5708;rim.position.y=.07;Zi.add(rim);
+const sau=new THREE.Mesh(new THREE.CylinderGeometry(1.74,1.74,.04,64),M(0xb5301f,.35,.6));sau.position.y=.09;Zi.add(sau);
+const che=new THREE.Mesh(wob(new THREE.CylinderGeometry(1.66,1.66,.05,64,1),(a,r)=>Math.sin(a*6)*.015),M(0xf1cf72,.3,.9));che.position.y=.13;Zi.add(che);
+const tp=(geo,mat,n,rr)=>{for(let i=0;i<n;i++){const a=i/n*6.283+rnd(-.3,.3),r=rr*rnd(.5,1),m=new THREE.Mesh(geo,mat);m.position.set(Math.cos(a)*r,.2,Math.sin(a)*r);m.rotation.y=rnd(0,3);m.userData={h:m.position.clone(),a,u:rnd(.6,2.2)};Zi.add(m);ZT.push(m)}};
+tp(new THREE.CylinderGeometry(.27,.27,.05,24),M(0xc93a2c,.3,1),8,1.4);
+const bs=new THREE.SphereGeometry(1,16,10);bs.scale(.36,.04,.2);tp(bs,M(0x4f8a2e,.5,.4),10,1.3);
+const ms=new THREE.SphereGeometry(1,16,10);ms.scale(.2,.12,.2);tp(ms,M(0xcdb08a,.6),7,1.35);
+const tr=new THREE.SphereGeometry(1,8,6);tr.scale(.1,.02,.06);tp(tr,M(0x1d1712,.4),9,1.2);
+Z.rotation.x=1.1;S.add(Z);
+/* loop */
+let mx=0,my=0,P=0,smx=0,smy=0,AI=-1;const AM=[[0],[1],[2,3],[4],[5],[6],[7]];
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+const K=()=>2*Math.tan(.30543)*12/innerHeight,ss=v=>v*v*(3-2*v);
+function place(g,els,size,hero){let best=null,bv=0;els.forEach(el=>{const r=el.getBoundingClientRect(),v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/Math.min(r.height,innerHeight);if(v>bv){bv=v;best=el}});
+g.userData.v=(g.userData.v||0)+((best?bv:0)-(g.userData.v||0))*.1;g.visible=g.userData.v>.01;if(!best)return 0;
+g.userData.st=best.id;const r=best.getBoundingClientRect(),k=K();g.position.set((r.left+r.width/2-innerWidth/2)*k,-(r.top+r.height/2-innerHeight/2)*k-(hero&&best.id=='s1'?scrollY*k*1.3:0),0);
+g.scale.setScalar(Math.min(r.width,r.height)*k/size*ss(Math.min(1,g.userData.v)));return+(best.dataset.ex||1)}
+const cl=new THREE.Clock();
+gsap.ticker.add(()=>{const t=cl.getElapsedTime();smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+const ex=place(B,[$('#s1'),$('#s3'),$('#s4'),$('#s5')],4.6,1);
+if(B.visible){const ee=RM?1:ex,an=B.userData.st=='s5';BL.forEach((m,i)=>{const y=m.userData.y;m.position.y=y*(.55+.45*ee)+Math.sin(t*1.1+m.userData.ph)*.06*ee;m.position.x=(m.userData.ox||0)+smx*(i-4)*.05*ee;m.rotation.z=Math.sin(t*.7+m.userData.ph)*.025;const tz=an&&AI>=0&&AM[AI].includes(i)?1.4:0;m.position.z+=(tz-m.position.z)*.08});
+BX.forEach(m=>{const u=m.userData;m.position.set(u.p.x+smx*u.d*.8,u.p.y+Math.sin(t*.9+u.ph)*.18-smy*u.d*.5,u.p.z);m.rotation.x=t*.5+u.ph});
+B.rotation.y=an?.4+smx*.25+Math.sin(t*.4)*.12:t*.32+scrollY*.0035+smx*.3;B.rotation.x=.3+smy*.12}
+const pe=place(Z,[$('#s2')],4.4);
+if(Z.visible){const e=Math.pow(Math.sin(Math.min(1,P)*Math.PI),.8);ZT.forEach(m=>{const h=m.userData.h;m.position.set(h.x+Math.cos(m.userData.a)*e*1.5,.2+e*m.userData.u*1.1,h.z+Math.sin(m.userData.a)*e*1.5);m.rotation.x=e*Math.sin(m.userData.u*3)});
+Zi.rotation.y=P*6.283+t*.12;Z.rotation.x=1.1+smy*.12;Z.rotation.z=smx*.15}
+R.render(S,C)});
+/* scroll choreography */
+if(!RM){
+gsap.from('#hero .w>span',{yPercent:115,duration:1.3,stagger:.07,ease:'expo.out',delay:.3});
+gsap.from('#hero p,#hero .row,.hl,.hl2',{opacity:0,y:24,duration:1.2,stagger:.15,delay:.9,ease:'power3.out'});
+$$('#story h2,#menu h2,#ing h2,#love h2,#pizza h2,#offer h2').forEach(h=>gsap.from(h.querySelectorAll('.w>span'),{yPercent:115,duration:1.2,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+
+
+gsap.to('.mq span',{xPercent:-45,ease:'none',scrollTrigger:{trigger:'.mq',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.dish',{opacity:0,y:80,duration:1.2,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#mg',start:'top 80%'}});
+$$('.dish .disc').forEach((d,i)=>gsap.fromTo(d,{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:d,start:'top bottom',end:'bottom top',scrub:true}}));
+ScrollTrigger.create({trigger:'#anat',start:'top top',end:'+=2800',pin:true,onUpdate:s=>{AI=Math.min(6,Math.floor(s.progress*7));$$('.al').forEach((e,i)=>e.classList.toggle('on',i==AI))}});
+const tl=gsap.timeline({scrollTrigger:{trigger:'#pizza',start:'top top',end:'+=3200',pin:true,scrub:.6,onUpdate:s=>P=s.progress}});
+tl.fromTo('.pl',{opacity:0,y:30},{opacity:1,y:0,stagger:.1,duration:.15},.25).to('.pl',{opacity:0,duration:.1},.85);
+$$('.ing').forEach(e=>{const d=+e.dataset.d,o=e.firstChild;gsap.fromTo(e,{y:120*d},{y:-120*d,ease:'none',scrollTrigger:{trigger:'#ig',start:'top bottom',end:'bottom top',scrub:true}})});
+if(!MOB)addEventListener('pointermove',()=>$$('.ing').forEach(e=>gsap.to(e.querySelector('.ob'),{x:smx*+e.dataset.d*50,y:smy*+e.dataset.d*40,duration:1.4,ease:'power2.out'})));
+gsap.from('.q',{opacity:0,y:60,duration:1.2,stagger:.2,ease:'power3.out',scrollTrigger:{trigger:'.qs',start:'top 80%'}});
+gsap.to('.glow',{scale:1,ease:'none',scrollTrigger:{trigger:'#final',start:'top 70%',end:'center center',scrub:true}});
+gsap.from('#final .w>span',{yPercent:115,duration:1.4,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'#final',start:'top 40%'}});ScrollTrigger.sort();ScrollTrigger.refresh();addEventListener('load',()=>ScrollTrigger.refresh());
+}
+</script></body></html>
